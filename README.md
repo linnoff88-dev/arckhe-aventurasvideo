@@ -6,7 +6,7 @@
 
 ## O que é
 
-O **aventurasarckhevideo** é o projeto que produz a série **Memórias de Aventura**. Ele pega matérias reais do acervo do ARCKHÉ AI Aventura (aventura.https://linnoff88-dev.github.io/arckhe-aventurasvideo, de 2001 a 2012), com o relato e as fotos que os próprios aventureiros enviaram, e transforma cada uma num filme narrado de um a três minutos. Serve para quem viveu aquelas histórias e para quem gosta de aventura: os filmes saem de graça no canal [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasarckhe) no YouTube. Para assistir, basta abrir o canal; o repositório guarda as regras e o motor que monta os filmes.
+O **aventurasarckhevideo** é o projeto que produz a série **Memórias de Aventura**. Ele pega matérias reais do acervo do ARCKHÉ AI Aventura (aventura.https://linnoff88-dev.github.io/arckhe-aventurasvideo,/ de 2001 a 2012), com o relato e as fotos que os próprios aventureiros enviaram, e transforma cada uma num filme narrado de um a três minutos. Serve para quem viveu aquelas histórias e para quem gosta de aventura: os filmes saem de graça no canal [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasarckhe) no YouTube. Para assistir, basta abrir o canal; o repositório guarda as regras e o motor que monta os filmes.
 
 ## 📖 Guia de uso
 
@@ -14,7 +14,7 @@ Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckh
 
 ## Como funciona
 
-Transforma os relatos e as fotos do acervo **ARCKHÉ AI Aventura** (aventura.https://linnoff88-dev.github.io/arckhe-aventurasvideo, 2001–2012) em
+Transforma os relatos e as fotos do acervo **ARCKHÉ AI Aventura** (aventura.https://linnoff88-dev.github.io/arckhe-aventurasvideo,/ 2001–2012) em
 filmes narrados da série **Memórias de Aventura**. Os filmes são publicados no canal
 [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasarckhe).
 
