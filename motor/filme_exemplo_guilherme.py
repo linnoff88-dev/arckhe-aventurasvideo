@@ -55,7 +55,7 @@ def blocos():
     B[b] = dict(beats=[(0, Pilha(fundo_escuro, ordem, times=tempos, sizes=(300, 540), region=(150, 110, 1770, 970),
                                  z=(1.0, 1.1), seed=61)),
                        (t1, pf(0, 'push', z=(1.03, 1.12)))],
-                txt=[dict(t=.35, d=t1 - .5, k='ACERVO ARCKHê AVENTURA', ti='2003 · RUMO AOS ANDES', size=110),
+                txt=[dict(t=.35, d=t1 - .5, k='ACERVO ARCKHÉ AVENTURA', ti='2003 · RUMO AOS ANDES', size=110),
                      dict(t=t1 + .2, d=fim(b) - t1 - .5, pos='bl', k='AS CRIANÇAS NO CARRO', ti='A MESMA JAQUETA')])
     b = 'B02'  # o nome da viagem e quem fotografou
     t1 = Wd(b, 'quem') - .3
@@ -97,7 +97,7 @@ def blocos():
                 txt=[dict(t=.4, d=fim(b) - .9, k='A MELHOR AVENTURA', ti='COM A FAMÍLIA\nE OS AMIGOS', size=128)])
     b = 'B10'  # fecho
     B[b] = dict(beats=[(0, Mosaico(TODAS * 2, every=.04))],
-                txt=[dict(t=1.2, d=fim(b) - 1.4, k='ACERVO ARCKHê AVENTURA', ti='MEMÓRIAS DE AVENTURA',
+                txt=[dict(t=1.2, d=fim(b) - 1.4, k='ACERVO ARCKHÉ AVENTURA', ti='MEMÓRIAS DE AVENTURA',
                           body='Andes Kids Expedition 2003 · fotos de Guilherme Borges', size=120)])
     return B
 

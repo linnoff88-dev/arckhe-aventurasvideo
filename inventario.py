@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inventário das matérias do acervo com relato e fotos (critério do PLANO.md).
 1) exporta do D1 as matérias com álbum → privado/materias_album.json
-2) baixa cada matéria do B2 público, tira o texto padrão do ARCKHê e conta as palavras do relato
+2) baixa cada matéria do B2 público, tira o texto padrão do ARCKHÉ e conta as palavras do relato
    → privado/inventario.jsonl (retomável: pula o que já foi medido); guarda o texto das que passam
    do corte em privado/textos/<idmat>.txt
 Uso: inventario.py [exportar|medir|resumo]   (sem argumento = os três)"""
@@ -11,18 +11,18 @@ import urllib.request
 
 D = os.path.dirname(os.path.abspath(__file__))
 P = f'{D}/privado'
-WORKER = os.path.expanduser('~/projetos/ARCKHêonline/worker')
-B2 = 'https://f005.backblazeb2.com/file/ARCKHêaventura/mat/idmat{:06d}.htm'
+WORKER = os.path.expanduser('~/projetos/ARCKHÉonline/worker')
+B2 = 'https://f005.backblazeb2.com/file/ARCKHÉaventura/mat/idmat{:06d}.htm'
 CORTE = 250
 PADRAO = [  # frases do texto padrão das pautas de fotos e do rodapé
-    r'O ARCKHê partiu de uma id[ée]ia.*?seu esporte!', r'Confira as fotos enviadas por[^.!]*[.!]',
-    r'Contatos com a Equipe ARCKHê:.*', r'Aconteceu \d+ \w+ \d{4}, Evento:[^.!]*[.!]',
+    r'O ARCKHÉ partiu de uma id[ée]ia.*?seu esporte!', r'Confira as fotos enviadas por[^.!]*[.!]',
+    r'Contatos com a Equipe ARCKHÉ:.*', r'Aconteceu \d+ \w+ \d{4}, Evento:[^.!]*[.!]',
     r'Qualquer pessoa pode ser um colaborador.*?Upload[^.]*\.', r'Chamamos ent[ãa]o, COLABORADORES.*?compartilhar conosco\.',
 ]
 
 
 def d1(sql):
-    r = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'ARCKHêonline', '--remote', '--json', '--command', sql],
+    r = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'ARCKHÉonline', '--remote', '--json', '--command', sql],
                        cwd=WORKER, capture_output=True, text=True, timeout=300)
     return json.loads(r.stdout)[0]['results']
 

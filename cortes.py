@@ -110,7 +110,7 @@ def camada_texto(ep, caminho):
         centro(l, y, tam, 'white', 6)
         y += int(tam * 1.25)
     centro('▶ VÍDEO COMPLETO NO CANAL', 1420, 50, 'black', 0, fundo=AMARELO)
-    centro('@aventurasARCKHê', 1550, 40, 'white', 3)
+    centro('@aventurasARCKHÉ', 1550, 40, 'white', 3)
     img.save(caminho)
     return caminho
 
@@ -142,9 +142,9 @@ def descricao(ep, parte, epj):
     if reg:
         linhas += [reg, ""]
     if epj and epj.get('idmat'):
-        u = f"aventura.ARCKHê AI/mat/idmat{int(epj['idmat']):06d}.htm"
+        u = f"aventura.ARCKHÉ AI/mat/idmat{int(epj['idmat']):06d}.htm"
         linhas += [f"Matéria original com as fotos (para assinantes): {u}", f"https://{u}", ""]
-    linhas += ["Acervo ARCKHê Aventura: https://aventura.ARCKHê AI", "#shorts #aventura #viagem"]
+    linhas += ["Acervo ARCKHÉ Aventura: https://aventura.ARCKHÉ AI", "#shorts #aventura #viagem"]
     return '\n'.join(linhas)
 
 
@@ -172,7 +172,7 @@ def processa(ep, importar):
             render(ep, ini, fim, os.path.join(destino, nome), destino)
             clips.append({'file': nome, 'inicio': ini, 'fim': fim,
                           'title': titulo_short(ep, i), 'description': descricao(ep, i, epj),
-                          'tags': ['aventura', 'viagem', 'memórias de aventura', 'ARCKHê aventura']})
+                          'tags': ['aventura', 'viagem', 'memórias de aventura', 'ARCKHÉ aventura']})
         p = os.path.join(destino, 'textos.png')
         if os.path.exists(p):
             os.remove(p)

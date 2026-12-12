@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publica um episódio pronto (pasta com EPISODIO.json): B2 → YouTube (canal aventuras, sem capa) → descrição completa
-→ e-mail às pessoas da matéria → registro (privado/episodios.json, EPISODIOS.md, candidatos.json) → aviso no ARCKHêytbot.
+→ e-mail às pessoas da matéria → registro (privado/episodios.json, EPISODIOS.md, candidatos.json) → aviso no ARCKHÉytbot.
 Retomável: cada passo grava em privado/estado_pub.json e não se repete.
 Uso: publicar_episodio.py <pasta-do-episodio> [--sem-email] [--so-aviso]
 --so-aviso: só sobe no B2, sem e-mail.
@@ -11,8 +11,8 @@ D = os.path.dirname(os.path.abspath(__file__))
 P = f'{D}/privado'
 YT = os.path.expanduser('~/projetos/yt-pubx')
 HIST = os.path.expanduser('~/.local/share/yt-pubx/historico.jsonl')
-RCLONE = os.path.expanduser('~/projetos/ARCKHêbk/rclone/rclone')
-CANAL = 'https://www.youtube.com/@aventurasARCKHê'
+RCLONE = os.path.expanduser('~/projetos/ARCKHÉbk/rclone/rclone')
+CANAL = 'https://www.youtube.com/@aventurasARCKHÉ'
 NAO_AVISAR = {4819}  # o próprio Nei. Regra de 10/10/2026: avisar TODAS as pessoas ligadas à matéria
 NUM = [('dois mil e onze', '2011'), ('dois mil e dez', '2010'), ('dois mil e nove', '2009'), ('dois mil e oito', '2008'),
        ('dois mil e sete', '2007'), ('dois mil e seis', '2006'), ('dois mil e cinco', '2005'), ('dois mil e quatro', '2004'),
@@ -61,12 +61,12 @@ def descricao(ep, plano_txt, outros):
     tags = [p for p in plano_txt.split('\n\n') if p.startswith('#')]
     m = ep['idmat']
     partes = [abertura, 'A HISTÓRIA', narracao(ep['pasta']), 'SOBRE O REGISTRO', '\n'.join(ep.get('registro', [])),
-              f'Matéria original com as fotos (para assinantes): aventura.ARCKHê AI/mat/idmat{m:06d}.htm',
-              f'https://aventura.ARCKHê AI/mat/idmat{m:06d}.htm',
-              'Você esteve nessa aventura ou tem a sua própria história guardada no ARCKHê? Conte nos comentários.',
+              f'Matéria original com as fotos (para assinantes): aventura.ARCKHÉ AI/mat/idmat{m:06d}.htm',
+              f'https://aventura.ARCKHÉ AI/mat/idmat{m:06d}.htm',
+              'Você esteve nessa aventura ou tem a sua própria história guardada no ARCKHÉ? Conte nos comentários.',
               'OUTROS EPISÓDIOS DE MEMÓRIAS DE AVENTURA',
               '\n'.join(f"#{o['n']} {o['titulo_curto']}: {o['yt']}" for o in outros[-8:]),
-              f'Canal Aventuras ARCKHê: {CANAL}', 'Acervo ARCKHê Aventura: https://aventura.ARCKHê AI'] + tags[-1:]
+              f'Canal Aventuras ARCKHÉ: {CANAL}', 'Acervo ARCKHÉ Aventura: https://aventura.ARCKHÉ AI'] + tags[-1:]
     d = '\n\n'.join(x for x in partes if x).replace('<', '').replace('>', '')
     while len(d) > 4900:  # corta episódios antigos da lista, depois a narração
         partes[9] = '\n'.join(partes[9].split('\n')[1:])
@@ -75,7 +75,7 @@ def descricao(ep, plano_txt, outros):
 
 
 def email(pessoa, ep, yt_url, b2):
-    key = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/ARCKHêonline/worker/.dev.vars'))
+    key = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/ARCKHÉonline/worker/.dev.vars'))
                if l.startswith('RESEND_API_KEY='))
     nome = pessoa['nome'].strip().split()[0].capitalize()
     txt = open(f'{D}/email_modelo_nao_assinante.txt').read()
@@ -87,25 +87,25 @@ def email(pessoa, ep, yt_url, b2):
     assert '{' not in txt, txt
     body = ''.join('<p>' + re.sub(r'(https?://\S+)', r'<a href="\1">\1</a>', html.escape(p).replace('\n', '<br>')) + '</p>'
                    for p in txt.strip().split('\n\n'))
-    data = {'from': 'Nei · ARCKHê Aventura <acesso@ARCKHê AI>', 'to': [pessoa['email']], 'reply_to': 'contato@ARCKHê AI',
+    data = {'from': 'Nei · ARCKHÉ Aventura <acesso@ARCKHÉ AI>', 'to': [pessoa['email']], 'reply_to': 'contato@ARCKHÉ AI',
             'subject': f"Sua aventura virou vídeo: {ep['titulo_curto']}", 'text': txt,
             'html': f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">{body}</div>'}
     req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(data).encode(),
                                  headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json',
-                                          'User-Agent': 'aventurasARCKHêvideo/1.0'})
+                                          'User-Agent': 'aventurasARCKHÉvideo/1.0'})
     return json.loads(urllib.request.urlopen(req, timeout=60).read()).get('id')
 
 
 def telegram(msg):
     tok = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/yt-pub-livesx-master/config/.env'))
-               if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # ARCKHêytbot (Nei, 11/10/2026), nunca o bot v3
-    chat = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasARCKHêvideo/telegram_chat')).read().strip()
+               if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # ARCKHÉytbot (Nei, 11/10/2026), nunca o bot v3
+    chat = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasARCKHÉvideo/telegram_chat')).read().strip()
     urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage',
                            data=urllib.parse.urlencode({'chat_id': chat, 'text': msg}).encode(), timeout=60)
 
 
 def registrar_md(ep):
-    linha = (f"| {ep['n']} | {ep['data']} | {ep['titulo_curto']} | [idmat{ep['idmat']:06d}](https://aventura.ARCKHê AI/mat/idmat{ep['idmat']:06d}.htm)"
+    linha = (f"| {ep['n']} | {ep['data']} | {ep['titulo_curto']} | [idmat{ep['idmat']:06d}](https://aventura.ARCKHÉ AI/mat/idmat{ep['idmat']:06d}.htm)"
              f" | {ep['album']} | {ep['yt']} | `memorias/{ep['slug']}/` | `output/memorias-aventura-{ep['slug']}` |\n")
     s = open(f'{D}/EPISODIOS.md').read()
     if ep['yt'] not in s:
@@ -137,9 +137,9 @@ def publicar(pasta, sem_email=False, so_aviso=False):
     est = jload(f'{P}/estado_pub.json', {})
     s = est.setdefault(ep['slug'], {})
     nome_mp4 = os.path.basename(ep['video'])
-    b2 = f"https://f005.backblazeb2.com/file/ARCKHêaventura/memorias/{ep['slug']}/{nome_mp4}"
+    b2 = f"https://f005.backblazeb2.com/file/ARCKHÉaventura/memorias/{ep['slug']}/{nome_mp4}"
     if not s.get('b2'):
-        subprocess.run([RCLONE, 'copy', ep['video'], f"b2:ARCKHêaventura/memorias/{ep['slug']}/"], check=True, timeout=1800)
+        subprocess.run([RCLONE, 'copy', ep['video'], f"b2:ARCKHÉaventura/memorias/{ep['slug']}/"], check=True, timeout=1800)
         urllib.request.urlopen(urllib.request.Request(b2, method='HEAD'), timeout=60)
         s['b2'] = b2
         jsave(f'{P}/estado_pub.json', est)
@@ -151,7 +151,7 @@ def publicar(pasta, sem_email=False, so_aviso=False):
     if not s.get('yt'):
       try:
         if not s.get('plano'):
-            ctx = (f"Memórias de Aventura #{ep['n']} (série do acervo ARCKHê Aventura, canal Aventuras ARCKHê). "
+            ctx = (f"Memórias de Aventura #{ep['n']} (série do acervo ARCKHÉ Aventura, canal Aventuras ARCKHÉ). "
                    f"Matéria: {ep['assunto']}. Filme narrado com as fotos reais. Narração:\n" + narracao(pasta)[:3000])
             out = yt('publicar', ep['video'], '--canal', 'aventuras', '--sem-thumb', '--contexto', ctx, '--dry-run')
             m = re.search(r'PLANO: (\S+plano\.json)', out)
@@ -188,7 +188,7 @@ def publicar(pasta, sem_email=False, so_aviso=False):
         c['status'] = 'feito'
         jsave(f'{P}/candidatos.json', list(cand.values()))
     if not s.get('avisado'):
-        telegram(f"Memórias de Aventura #{ep['n']} publicado no Aventuras ARCKHê: {s['yt']}")
+        telegram(f"Memórias de Aventura #{ep['n']} publicado no Aventuras ARCKHÉ: {s['yt']}")
         s['avisado'] = True
         jsave(f'{P}/estado_pub.json', est)
     print(ep['slug'], s['yt'], 'e-mails:', len(s.get('emails', {})))

@@ -11,7 +11,7 @@ Goal: a faithful high-resolution photographic restoration, 16:9 landscape (1536x
 STRICT fidelity rules:
 - Keep EXACTLY the same people: same faces, expressions, beards, glasses, hair, body shapes, clothes, jackets, helmets. Do not beautify or change anyone. Same number of people, same positions.
 - Keep the same vehicles (motorcycles, cars, boats, gear), animals, signs, buildings, water, landscape and composition. Extend the sides naturally to fill 16:9, do not crop heads.
-- Remove the yellow "ARCKHê.com.br" watermark and any orange date stamp.
+- Remove the yellow "ARCKHÉ.com.br" watermark and any orange date stamp.
 - Improve only sharpness, detail, noise, dynamic range and natural color. Realistic photo, not illustration, no added text.
 Save the final image as remaster.png in the current directory and reply only with OK."""
 

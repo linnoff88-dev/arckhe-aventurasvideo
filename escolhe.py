@@ -19,7 +19,7 @@ from glob import glob
 
 D = os.path.dirname(os.path.abspath(__file__))
 P = f"{D}/privado"
-RCLONE = os.path.expanduser("~/projetos/ARCKHêbk/rclone/rclone")
+RCLONE = os.path.expanduser("~/projetos/ARCKHÉbk/rclone/rclone")
 OUT = os.path.expanduser("~/projetos/output")
 DISCO = "/mnt/hd8t/memorias-aventura"  # / vive em 98%: episódio novo mora no HD de 8 TB, com link em output/
 NEI = 4819
@@ -48,7 +48,7 @@ def proximo_n(cands):
 
 
 def fotos(album):
-    r = subprocess.run([RCLONE, "lsf", f"b2:ARCKHêaventura/albuns/{album}/al1/"],
+    r = subprocess.run([RCLONE, "lsf", f"b2:ARCKHÉaventura/albuns/{album}/al1/"],
                        capture_output=True, text=True, timeout=180)
     if r.returncode != 0:
         return -1
