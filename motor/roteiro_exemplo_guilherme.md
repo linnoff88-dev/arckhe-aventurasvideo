@@ -23,4 +23,4 @@ B08 — E a neve, cobrindo o deque, as árvores e os casacos de todo mundo.
 
 B09 — Fotos assim lembram que, às vezes, a melhor aventura é a que se faz com a família e os amigos.
 
-B10 (fecho) — Mais de vinte anos depois, essa viagem continua guardada no acervo do INEMA Aventura.
+B10 (fecho) — Mais de vinte anos depois, essa viagem continua guardada no acervo do ARCKHÉ AI Aventura.

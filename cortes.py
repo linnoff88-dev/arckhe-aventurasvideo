@@ -142,9 +142,9 @@ def descricao(ep, parte, epj):
     if reg:
         linhas += [reg, ""]
     if epj and epj.get('idmat'):
-        u = f"aventura.inema.club/mat/idmat{int(epj['idmat']):06d}.htm"
+        u = f"aventura.arckhe/mat/idmat{int(epj['idmat']):06d}.htm"
         linhas += [f"Matéria original com as fotos (para assinantes): {u}", f"https://{u}", ""]
-    linhas += ["Acervo INEMA Aventura: https://aventura.inema.club", "#shorts #aventura #viagem"]
+    linhas += ["Acervo ARCKHÉ AI Aventura: https://aventura.arckhe", "#shorts #aventura #viagem"]
     return '\n'.join(linhas)
 
 
@@ -172,7 +172,7 @@ def processa(ep, importar):
             render(ep, ini, fim, os.path.join(destino, nome), destino)
             clips.append({'file': nome, 'inicio': ini, 'fim': fim,
                           'title': titulo_short(ep, i), 'description': descricao(ep, i, epj),
-                          'tags': ['aventura', 'viagem', 'memórias de aventura', 'inema aventura']})
+                          'tags': ['aventura', 'viagem', 'memórias de aventura', 'arckhe aventura']})
         p = os.path.join(destino, 'textos.png')
         if os.path.exists(p):
             os.remove(p)

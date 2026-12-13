@@ -1,22 +1,22 @@
 # aventurasinemavideo
 
-[![Memórias de Aventura](guia/assets/banner.jpg)](https://inematds.github.io/aventurasinemavideo/guia/)
+[![Memórias de Aventura](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
-O **aventurasinemavideo** é o projeto que produz a série **Memórias de Aventura**. Ele pega matérias reais do acervo do INEMA Aventura (aventura.inema.club, de 2001 a 2012), com o relato e as fotos que os próprios aventureiros enviaram, e transforma cada uma num filme narrado de um a três minutos. Serve para quem viveu aquelas histórias e para quem gosta de aventura: os filmes saem de graça no canal [Aventuras INEMA](https://www.youtube.com/@aventurasinema) no YouTube. Para assistir, basta abrir o canal; o repositório guarda as regras e o motor que monta os filmes.
+O **aventurasinemavideo** é o projeto que produz a série **Memórias de Aventura**. Ele pega matérias reais do acervo do ARCKHÉ AI Aventura (aventura.arckhe, de 2001 a 2012), com o relato e as fotos que os próprios aventureiros enviaram, e transforma cada uma num filme narrado de um a três minutos. Serve para quem viveu aquelas histórias e para quem gosta de aventura: os filmes saem de graça no canal [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasinema) no YouTube. Para assistir, basta abrir o canal; o repositório guarda as regras e o motor que monta os filmes.
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/aventurasinemavideo/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/**
 
 ## Como funciona
 
-Transforma os relatos e as fotos do acervo **INEMA Aventura** (aventura.inema.club, 2001–2012) em
+Transforma os relatos e as fotos do acervo **ARCKHÉ AI Aventura** (aventura.arckhe, 2001–2012) em
 filmes narrados da série **Memórias de Aventura**. Os filmes são publicados no canal
-[Aventuras INEMA](https://www.youtube.com/@aventurasinema).
+[Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasinema).
 
 Cada episódio parte de uma matéria real do acervo: o relato vira roteiro, as fotos do álbum são
 restauradas e ganham movimento (profundidade 2.5D, pilhas, faixas e mosaicos), e a narração usa a
@@ -40,10 +40,10 @@ voz do Nei. O autor da história recebe o vídeo por e-mail.
 | `montar_descricoes.py` | descrição completa no YouTube (narração, registro, link da matéria) |
 | `enviar_email.py` | aviso por e-mail ao autor (Resend) |
 
-Publicação no YouTube pelo [yt-pubx](https://github.com/inematds/yt-pubx) (`--canal aventuras`).
+Publicação no YouTube pelo [yt-pubx](https://github.com/linnoff88-dev/yt-pubx) (`--canal aventuras`).
 
 Cada matéria vira um episódio só: o `escolhe.py` pula matéria que já tem episódio, e o `publicar_episodio.py` recusa a que já foi publicada (saída 65). A fila a tira para `privado/fila_duplicados.txt` e segue.
-Para autorizar um canal novo, veja o [passo a passo sem termos técnicos](https://github.com/inematds/yt-pubx/blob/main/docs/autorizar-canal.md).
+Para autorizar um canal novo, veja o [passo a passo sem termos técnicos](https://github.com/linnoff88-dev/yt-pubx/blob/main/docs/autorizar-canal.md).
 
 ## Dados pessoais
 

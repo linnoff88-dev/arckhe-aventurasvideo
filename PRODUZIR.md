@@ -6,16 +6,16 @@ Não publica no YouTube, não sobe no B2 e não manda e-mail. Quem faz isso é o
 
 ## Passos
 
-1. **Pasta**: `mkdir ~/projetos/output/memorias-aventura-<slug>` e copie o motor de `~/projetos/aventurasinemavideo/motor/`
+1. **Pasta**: `mkdir ~/projetos/output/memorias-aventura-<slug>` e copie o motor de `~/projetos/arckhe-aventurasinemavideo/motor/`
    (render_v3.py, render_v4.py, tts.sh, pos_voz.py, linha.py, mixar_trilha.sh, remaster_codex.py, preparar_rm.py,
    gerar_depth.mjs, enviar_bot.py). Use como referência o episódio pronto `~/projetos/output/memorias-aventura-guilherme/`
    (filme.py, roteiro.md, linha.json) e `~/projetos/output/memorias-aventura-ana/`. Leia o filme.py de um deles antes de escrever o seu.
-2. **Texto**: `~/projetos/aventurasinemavideo/privado/textos/<idmat>.txt`. Se a matéria tiver "Parte 2…", junte as partes.
+2. **Texto**: `~/projetos/arckhe-aventurasinemavideo/privado/textos/<idmat>.txt`. Se a matéria tiver "Parte 2…", junte as partes.
 3. **Fotos**: `~/projetos/inemabk/rclone/rclone copy b2:inemaaventura/albuns/<album>/al1/ fotos-all/` (apague `Album.txt`).
    **Fotos principais = as que aparecem na própria matéria** (`<img>` em https://f005.backblazeb2.com/file/inemaaventura/mat/idmatXXXXXX.htm, versão grande em `al1/`): use TODAS. Outras fotos do álbum ou de álbuns vizinhos do mesmo evento entram só como enfeite (fundo, mosaico, faixa). Regra do Nei, 10/10/2026.
    Classifique as fotos pela etapa `classificacao` de `auto/ia.yaml` (categorias da história + nota 1–3 + "ruim") → `classificacao.json`.
-   Use o executor do projeto (caminho absoluto): `python3 ~/projetos/aventurasinemavideo/auto/ia_motor.py executar classificacao --pasta "$PWD" --imagem /caminho/foto.jpg --saida classificacao.json`, recebendo o pedido pela entrada padrão; repita `--imagem` para lotes pequenos e consolide o JSON. Informe os nomes dos arquivos no pedido. Não fixe modelo nem use um subagente Haiku por fora da configuração. A remasterização continua Codex assinatura.
-4. **roteiro.md**: de 9 a 15 blocos (B01 = apresenta a aventura e promete o que vem, ver abaixo; último bloco = "…continua guardada no acervo do INEMA Aventura").
+   Use o executor do projeto (caminho absoluto): `python3 ~/projetos/arckhe-aventurasinemavideo/auto/ia_motor.py executar classificacao --pasta "$PWD" --imagem /caminho/foto.jpg --saida classificacao.json`, recebendo o pedido pela entrada padrão; repita `--imagem` para lotes pequenos e consolide o JSON. Informe os nomes dos arquivos no pedido. Não fixe modelo nem use um subagente Haiku por fora da configuração. A remasterização continua Codex assinatura.
+4. **roteiro.md**: de 9 a 15 blocos (B01 = apresenta a aventura e promete o que vem, ver abaixo; último bloco = "…continua guardada no acervo do ARCKHÉ AI Aventura").
    **Com relato, a narração conta a HISTÓRIA do texto e as fotos complementam (regra do Nei, 27/11/2026).** A voz não
    descreve a foto ("a vista compensou o esforço" sobre a foto da vista): conta o que aconteceu, o que a pessoa sentiu,
    o antes e o depois. Fato sem foto própria também é narrado, e na tela entram fotos reais da mesma matéria (galeria,

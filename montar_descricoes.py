@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta a descrição completa de cada episódio no canal Aventuras INEMA (pedido do Nei, 10/10/2026):
+"""Monta a descrição completa de cada episódio no canal Aventuras ARCKHÉ AI (pedido do Nei, 10/10/2026):
 abertura + a narração inteira do filme + dados do registro + link da matéria (ao lado, sem http,
 e de novo numa linha própria com https) + outros episódios. Saída em descricoes/<ep>.txt.
 Uso: montar_descricoes.py [ep ...]"""
@@ -17,18 +17,18 @@ EPS = {  # ep: (pasta, vídeo, matéria principal, rótulo na lista de episódio
 }
 REGISTRO = {
     'telmo': ['Viagem: 13 a 26 de novembro de 2004, Porto Alegre → Argentina → Chile → Uruguai → Porto Alegre',
-              'Diário de Telmo Machado da Silva, publicado no INEMA em 2005 em 12 partes, mais as considerações finais',
+              'Diário de Telmo Machado da Silva, publicado no ARCKHÉ AI em 2005 em 12 partes, mais as considerações finais',
               'Fotos do álbum de Telmo Machado da Silva'],
     'lameiros': ['Expedição Bonito/Pantanal: 12 a 22 de julho de 2006, 11 jipes e 37 pessoas',
-                 'Relato de Jerri Garfão, publicado no INEMA em 27/07/2006 em duas partes',
+                 'Relato de Jerri Garfão, publicado no ARCKHÉ AI em 27/07/2006 em duas partes',
                  'Organização: Luís Klauck e Luciano Strelow · 882 fotos no álbum da expedição'],
     'naoki': ['Viagem: 9 a 25 de outubro de 2002, Las Chilcas, Cajón del Maipo, Las Palestras e Piedra Romel (Chile)',
-              'Relato de Naoki Arima, publicado no INEMA em 11/09/2003',
+              'Relato de Naoki Arima, publicado no ARCKHÉ AI em 11/09/2003',
               'Escaladores: Naoki Arima e Ricardo Rutz, de Porto Alegre'],
-    'natan': ['"Os Smaniotto e a paixão pelo motociclismo!", publicado no INEMA em 18/04/2002 (fonte: Vlademir Smaniotto)',
+    'natan': ['"Os Smaniotto e a paixão pelo motociclismo!", publicado no ARCKHÉ AI em 18/04/2002 (fonte: Vlademir Smaniotto)',
               '"III Enduro de Regularidade - Natan Smaniotto", Ivoti, 17/04/2005: Natan campeão da categoria Júnior',
               'Família: Vlademir (pai), Natan e Jessé Smaniotto, de Novo Hamburgo'],
-    'ana': ['"Grife Cristina Sommer chega ao mercado", publicado no INEMA em 13/06/2002 (fonte: Ana Cristina Sommer Pereira)',
+    'ana': ['"Grife Cristina Sommer chega ao mercado", publicado no ARCKHÉ AI em 13/06/2002 (fonte: Ana Cristina Sommer Pereira)',
             'Lançamento da coleção: sábado, 15/06/2002, 9h, no café dos motociclistas da Turbo Motos, Porto Alegre',
             'Fotos de Ayumi Miyazaki'],
 }
@@ -50,12 +50,12 @@ def montar(ep):
     plano = json.load(open(f'{D}/planos-aventuras/{ep}/plano.json'))['youtube']['snippet']['description'].split('\n\n')
     abertura, tags = plano[0], [p for p in plano if p.startswith('#')][-1]
     partes = [abertura, 'A HISTÓRIA', narracao(pasta), 'SOBRE O REGISTRO', '\n'.join(REGISTRO[ep]),
-              f'Matéria original com as fotos (para assinantes): aventura.inema.club/mat/idmat{mat}.htm',
-              f'https://aventura.inema.club/mat/idmat{mat}.htm',
-              'Você esteve nessa aventura ou tem a sua própria história guardada no INEMA? Conte nos comentários.',
+              f'Matéria original com as fotos (para assinantes): aventura.arckhe/mat/idmat{mat}.htm',
+              f'https://aventura.arckhe/mat/idmat{mat}.htm',
+              'Você esteve nessa aventura ou tem a sua própria história guardada no ARCKHÉ AI? Conte nos comentários.',
               'OUTROS EPISÓDIOS DE MEMÓRIAS DE AVENTURA',
               '\n'.join(f'{r}: https://www.youtube.com/watch?v={v}' for e, (_, v, _, r) in EPS.items() if e != ep),
-              'Acervo INEMA Aventura: https://aventura.inema.club', tags]
+              'Acervo ARCKHÉ AI Aventura: https://aventura.arckhe', tags]
     d = '\n\n'.join(partes)
     assert len(d) <= 4900 and '<' not in d and '>' not in d, (ep, len(d))
     open(f'{D}/descricoes/{ep}.txt', 'w').write(d + '\n')

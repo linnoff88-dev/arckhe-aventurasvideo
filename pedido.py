@@ -42,9 +42,9 @@ def texto_da_materia(s):
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     t = re.sub(r"[ \t]+", " ", t)
     t = re.sub(r"\n\s*\n+", "\n\n", t)
-    a = t.find("inema.club")
+    a = t.find("arckhe")
     fim = t.find("Outras mat")
-    corpo = t[a + len("inema.club"):fim if fim > 0 else None] if a >= 0 else t
+    corpo = t[a + len("arckhe"):fim if fim > 0 else None] if a >= 0 else t
     return corpo.strip()
 
 
@@ -63,7 +63,7 @@ def main():
 
     if c is None:
         titulo = html.unescape(re.sub(r"\s+", " ", (re.search(r"<title>(.*?)</title>", s, re.S | re.I) or [None, ""])[1]))
-        titulo = re.sub(r"^\s*INEMA\s*-\s*", "", titulo).strip()
+        titulo = re.sub(r"^\s*ARCKHÉ AI\s*-\s*", "", titulo).strip()
         idfs = sorted({int(x) for x in re.findall(r"/ff/f?0*(\d+)", s)} - {NEI})
         # Nome e email das pessoas: reaproveita de outra candidata da mesma pessoa, se houver.
         conhecidas = {p["idf"]: p for x in cands for p in x.get("pessoas", [])}

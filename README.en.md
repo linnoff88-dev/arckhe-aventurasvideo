@@ -1,16 +1,16 @@
 # aventurasinemavideo
 
-[![Adventure Memories](guia/assets/banner-en.jpg)](https://inematds.github.io/aventurasinemavideo/guia/en/)
+[![Adventure Memories](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
-**aventurasinemavideo** is the project behind the **Adventure Memories** series ("Memórias de Aventura"). It takes real articles from the INEMA Aventura archive (aventura.inema.club, 2001 to 2012), with the stories and photos the adventurers themselves sent in, and turns each one into a narrated film of one to three minutes. It is for the people who lived those stories and for anyone who loves adventure: the films are free on the [Aventuras INEMA](https://www.youtube.com/@aventurasinema) YouTube channel. To watch, just open the channel; this repository holds the rules and the engine that builds the films.
+**aventurasinemavideo** is the project behind the **Adventure Memories** series ("Memórias de Aventura"). It takes real articles from the ARCKHÉ AI Aventura archive (aventura.arckhe, 2001 to 2012), with the stories and photos the adventurers themselves sent in, and turns each one into a narrated film of one to three minutes. It is for the people who lived those stories and for anyone who loves adventure: the films are free on the [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasinema) YouTube channel. To watch, just open the channel; this repository holds the rules and the engine that builds the films.
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://inematds.github.io/aventurasinemavideo/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/en/**
 
 ## How it works
 
@@ -36,7 +36,7 @@ The author of the story receives the video by e-mail.
 | `montar_descricoes.py` | full YouTube description (narration, record, article link) |
 | `enviar_email.py` | e-mail notice to the author (Resend) |
 
-Publishing to YouTube uses [yt-pubx](https://github.com/inematds/yt-pubx) (`--canal aventuras`).
+Publishing to YouTube uses [yt-pubx](https://github.com/linnoff88-dev/yt-pubx) (`--canal aventuras`).
 
 ## Personal data
 

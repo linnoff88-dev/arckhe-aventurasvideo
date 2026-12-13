@@ -3,7 +3,7 @@
 import json, os, sys, uuid, urllib.request
 
 D = os.path.dirname(os.path.abspath(__file__))
-CHAT = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasinemavideo/telegram_chat')).read().strip()
+CHAT = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/arckhe-aventurasinemavideo/telegram_chat')).read().strip()
 tok = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/yt-pub-livesx-master/config/.env'))
            if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # inemaytbot
 api = f'https://api.telegram.org/bot{tok}'

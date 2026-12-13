@@ -1,7 +1,7 @@
 # aventurasinemavideo — plano e regras
 
-Transforma em vídeo narrado as matérias do acervo INEMA Aventura (aventura.inema.club) que têm relato e imagens.
-A série chama-se **Memórias de Aventura**. Ela é publicada no canal **Aventuras INEMA**
+Transforma em vídeo narrado as matérias do acervo ARCKHÉ AI Aventura (aventura.arckhe) que têm relato e imagens.
+A série chama-se **Memórias de Aventura**. Ela é publicada no canal **Aventuras ARCKHÉ AI**
 (https://www.youtube.com/@aventurasinema, yt-pubx `--canal aventuras`, conta aventurasinema@gmail.com).
 
 ## A regra do Nei (10/10/2026, palavras dele)
@@ -17,20 +17,20 @@ O que isso significa na operação:
 | Vídeos por dia | 6, às 8, 10, 12, 14, 16 e 18 h (regra de 22/10/2026, canal validado; no mesmo dia mais cedo tinha ido a 4). Cidades 3/dia (9, 15, 21 h, `~/projetos/wifi/fila-cidades`) e shorts 3/dia (11:30, 17:30, 20:30) não contam. A fila (`fila_publicar.sh` + `espera_slot.py`) publica um por horário e para no 6º do dia |
 | De assinantes pagos | 2 por dia. Conta **matérias**, não pessoas: um assinante pode ter vários vídeos, um por matéria com relato e fotos |
 | De não assinantes | 4 por dia, variando os assuntos (moto, trilha, escalada, jipe, cavalgada, viagem…). **No máximo 1 vídeo por pessoa** |
-| Publicação | sempre no canal Aventuras INEMA, sem capa enquanto o canal não for verificado |
-| Aviso | só depois de publicado no YouTube (regra de 22/10/2026; antes saía na entrada da fila com o download). E-mail a **todas** as pessoas ligadas à matéria (autor, participantes, fotógrafos; assinante ou não; menos o próprio Nei), com o link do YouTube, a página da matéria no aventura.inema.club e o canal; **sem o arquivo/download (B2)** |
+| Publicação | sempre no canal Aventuras ARCKHÉ AI, sem capa enquanto o canal não for verificado |
+| Aviso | só depois de publicado no YouTube (regra de 22/10/2026; antes saía na entrada da fila com o download). E-mail a **todas** as pessoas ligadas à matéria (autor, participantes, fotógrafos; assinante ou não; menos o próprio Nei), com o link do YouTube, a página da matéria no aventura.arckhe e o canal; **sem o arquivo/download (B2)** |
 | Letreiros | o título que antes ficava no meio vai para o **topo** da tela, para não cobrir a foto (pedido de 10/10/2026). Exceção: sobre as fotos em linha (beat `Faixa`, tipo filme) e no bloco final (fecho) o letreiro continua no centro, automático |
 | Meta | toda matéria do acervo com relato e imagens vira vídeo |
 | Sem assinante disponível | completar o dia com não assinantes e anotar em EPISODIOS.md |
 
 Autorizações registradas:
-- **Resend (e-mail)**: assinantes desde 09/10/2026; **não assinantes desde 10/10/2026** ("notifica ele"). Remetente `Nei · INEMA Aventura <acesso@inema.club>`, reply_to `contato@inema.club`. Chave `RESEND_API_KEY` em `~/projetos/inemaonline/worker/.dev.vars`, lida em runtime, nunca impressa.
+- **Resend (e-mail)**: assinantes desde 09/10/2026; **não assinantes desde 10/10/2026** ("notifica ele"). Remetente `Nei · ARCKHÉ AI Aventura <acesso@arckhe>`, reply_to `contato@arckhe`. Chave `RESEND_API_KEY` em `~/projetos/inemaonline/worker/.dev.vars`, lida em runtime, nunca impressa.
 - **YouTube Data API do canal aventuras**: publicar, editar e apagar (10/10/2026). Token em `~/.config/yt-pubx/tokens/aventuras.json`.
-- Antes de 10/10 a série saía no lives10. Os 6 primeiros foram republicados no Aventuras INEMA e **apagados do lives10** com ok do Nei.
+- Antes de 10/10 a série saía no lives10. Os 6 primeiros foram republicados no Aventuras ARCKHÉ AI e **apagados do lives10** com ok do Nei.
 
 ## O que é "matéria com relato e imagens" (critério de corte)
 
-- Texto próprio da aventura com **≥ 250 palavras** depois de tirar o texto padrão do INEMA ("Chamamos então, COLABORADORES…", "Confira as fotos enviadas por…", contatos da equipe). Resultado, classificação e agenda de prova não contam.
+- Texto próprio da aventura com **≥ 250 palavras** depois de tirar o texto padrão do ARCKHÉ AI ("Chamamos então, COLABORADORES…", "Confira as fotos enviadas por…", contatos da equipe). Resultado, classificação e agenda de prova não contam.
 - Álbum com **≥ 12 fotos grandes** em `b2:inemaaventura/albuns/<id>/al1/`. As de 533x400 ficam em `al1/`; a raiz do álbum só tem miniaturas de 150 px.
 - Matéria que só tem fotos (sem relato) vale só para assinante, e a narração conta apenas o que as fotos mostram (modelo: #6 Guilherme).
 
@@ -57,9 +57,9 @@ Pasta `~/projetos/output/memorias-aventura-<slug>/`, copiada de um episódio pro
 Abertura, narração completa ("A HISTÓRIA"), "SOBRE O REGISTRO", link da matéria nos dois formatos e os outros episódios. Sem link dos álbuns. O link da matéria vai assim:
 
 ```
-Matéria original com as fotos (para assinantes): aventura.inema.club/mat/idmatXXXXXX.htm
+Matéria original com as fotos (para assinantes): aventura.arckhe/mat/idmatXXXXXX.htm
 
-https://aventura.inema.club/mat/idmatXXXXXX.htm
+https://aventura.arckhe/mat/idmatXXXXXX.htm
 ```
 
 Gerador: `montar_descricoes.py` (acrescentar o episódio novo em `EPS`/`REGISTRO`).
@@ -71,6 +71,6 @@ Gerador: `montar_descricoes.py` (acrescentar o episódio novo em `EPS`/`REGISTRO
 - **Canal não verificado** (youtube.com/verify pendente): sem capa, links externos sem clique e teto diário de upload baixo. Em 10/10 subiram 6 sem barrar, mas isso é observação, não garantia.
 - **Cota da YouTube Data API**: 10.000 unidades/dia por padrão. Um upload custa cerca de 1.600, então 6 uploads quase esgotam o dia. Edições e repetições também gastam. `quotaExceeded` = tentar no dia seguinte (fila). Aumento de cota é pedido pelo Nei no console do projeto aventuras-511207.
 - **Codex image_gen**: ~12 remasters × 6 vídeos = 72 imagens por dia. Medir no 1º dia.
-- **D1 (banco do aventura.inema.club)**: precisa de acesso para achar matérias, autores e e-mails. Desde 09/10 o wrangler dá erro 7403. Destravar com um token de API da Cloudflare com permissão D1 (ver README).
+- **D1 (banco do aventura.arckhe)**: precisa de acesso para achar matérias, autores e e-mails. Desde 09/10 o wrangler dá erro 7403. Destravar com um token de API da Cloudflare com permissão D1 (ver README).
 - **E-mails antigos (2002–2008)**: muitos voltam. Guardar o id do Resend e o retorno em `candidatos.json` e nunca reenviar para endereço que voltou.
 - Memória: rodar TTS e render com teto (`systemd-run --user --scope -p MemoryMax=`), um episódio por vez.

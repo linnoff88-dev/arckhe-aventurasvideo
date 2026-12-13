@@ -83,7 +83,7 @@ def foto(i):
             a = np.asarray(im).sum(axis=2) > 60
             ys, xs = np.where(a)
             return im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-        return im.crop((0, 0, im.width, im.height - 46))  # tira a marca inema.com.br e a data
+        return im.crop((0, 0, im.width, im.height - 46))  # tira a marca arckhe.com.br e a data
     return cached(('foto', i), f)
 
 
@@ -407,7 +407,7 @@ def blocos():
     B['B01'] = dict(beats=[(0, Pilha(fundo_escuro, abre_cards, times=tempos, sizes=(300, 620),
                                      region=(150, 110, 1770, 970), z=(1.0, 1.1), seed=11,
                                      big={0: (360, (W - 270, H - 250), -6)}))],
-                    txt=[dict(t=.35, d=Wd('B01', 'Telmo') - .55, k='ACERVO INEMA AVENTURA', ti='NOVEMBRO DE 2004'),
+                    txt=[dict(t=.35, d=Wd('B01', 'Telmo') - .55, k='ACERVO ARCKHÉ AI AVENTURA', ti='NOVEMBRO DE 2004'),
                          dict(t=Wd('B01', 'Telmo') - .2, d=Wd('B01', 'sonho') - Wd('B01', 'Telmo'),
                               k='O GAÚCHO', ti='TELMO SUBIU NA MOTO'),
                          dict(t=Wd('B01', 'sonho') - .1, d=Wd('B01', 'atravessar') - Wd('B01', 'sonho') - .05,
@@ -525,7 +525,7 @@ def blocos():
     b = 'B14'
     B[b] = dict(beats=[(0, Pilha(rm(39, blur=6, dim=.5), [0], times=[.6], big={0: (300, (W - 290, H - 250), -6)},
                                  z=(1.0, 1.06)))],
-                txt=[dict(t=.5, d=TOTAL - INICIO[b] - .6, k='ACERVO INEMA AVENTURA', ti='MEMÓRIAS DE AVENTURA',
+                txt=[dict(t=.5, d=TOTAL - INICIO[b] - .6, k='ACERVO ARCKHÉ AI AVENTURA', ti='MEMÓRIAS DE AVENTURA',
                           body='Telmo Machado da Silva · relato e fotos de 2004', size=120)])
     return B
 

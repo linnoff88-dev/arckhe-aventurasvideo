@@ -45,7 +45,7 @@ while IFS="|" read -r -u 3 idmat album slug dica; do
   log "início #$n $slug (idmat $idmat, pedido do Nei)"
   {
     echo "Você é o produtor automático da série Memórias de Aventura. Trabalhe sozinho até o fim, sem perguntar nada."
-    echo "Leia antes: ~/projetos/aventurasinemavideo/CLAUDE.md (seção Lessons) e PLANO.md."
+    echo "Leia antes: ~/projetos/arckhe-aventurasinemavideo/CLAUDE.md (seção Lessons) e PLANO.md."
     echo
     echo "## Tarefa"
     echo '```json'; echo "$tarefa"; echo '```'
@@ -68,7 +68,7 @@ while IFS="|" read -r -u 3 idmat album slug dica; do
   min=$(( ($(date +%s) - t0) / 60 ))
   if [ "$rc" -ne 0 ]; then
     log "#$n $slug motor falhou (rc=$rc, ${min} min); matéria preservada (teste=pedido-nei) para rodar de novo"
-    "$AVISA" "🚨 Produtor Aventuras (pedido do Nei): falha do motor (rc=$rc) no #$n ($slug). Rodar de novo: ~/projetos/aventurasinemavideo/produz_pedido.sh. Log: $TAREFAS/$slug.log" >/dev/null 2>&1
+    "$AVISA" "🚨 Produtor Aventuras (pedido do Nei): falha do motor (rc=$rc) no #$n ($slug). Rodar de novo: ~/projetos/arckhe-aventurasinemavideo/produz_pedido.sh. Log: $TAREFAS/$slug.log" >/dev/null 2>&1
     falhou="$falhou $slug"; continue
   fi
   if [ -f "$pasta/DESISTI.txt" ]; then

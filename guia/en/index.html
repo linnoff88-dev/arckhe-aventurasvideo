@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adventure Memories — stories from the INEMA Aventura archive become films</title>
-<meta name="description" content="aventurasinemavideo turns stories and photos from the INEMA Aventura archive (2001–2012) into narrated films in the Adventure Memories series, published on the Aventuras INEMA YouTube channel.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/aventurasinemavideo/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/aventurasinemavideo/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/aventurasinemavideo/guia/es/">
+<title>Adventure Memories — stories from the ARCKHÉ AI Aventura archive become films</title>
+<meta name="description" content="aventurasinemavideo turns stories and photos from the ARCKHÉ AI Aventura archive (2001–2012) into narrated films in the Adventure Memories series, published on the Aventuras ARCKHÉ AI YouTube channel.">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -39,8 +40,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .arckhe{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .arckhe:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -107,9 +108,7 @@
   <a class="brand" href="#top"><span class="emoji">🎞️</span> Adventure Memories</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">About</a>
@@ -119,7 +118,7 @@
     <a class="sec" href="#guia">Step by step</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/inematds/aventurasinemavideo" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-aventurasinemavideo" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -129,9 +128,9 @@
     <div>
       <span class="chip">Adventure Memories series · archive 2001–2012</span>
       <h1>Old adventure stories become <span class="amb">films</span></h1>
-      <p class="lead">Motorcycle trips, jeep expeditions, and climbs told on INEMA Aventura come alive with narration, restored photos, and motion — then head to YouTube.</p>
+      <p class="lead">Motorcycle trips, jeep expeditions, and climbs told on ARCKHÉ AI Aventura come alive with narration, restored photos, and motion — then head to YouTube.</p>
       <div class="cta">
-        <a class="btn" href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Watch the Aventuras INEMA channel</a>
+        <a class="btn" href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Watch the Aventuras ARCKHÉ AI channel</a>
         <a class="btn ghost" href="#episodios">Watch the episodes</a>
       </div>
     </div>
@@ -141,18 +140,18 @@
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">In short</span>
-  <p><strong>aventurasinemavideo</strong> is the project that produces the <strong>Adventure Memories</strong> series. It takes real stories from the INEMA Aventura archive (aventura.inema.club, from 2001 to 2012), along with accounts and photos sent by the adventurers themselves, and turns each one into a one-to-three-minute narrated film. The films are for people who lived those stories and anyone who loves adventure: they are free to watch on the <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras INEMA</a> YouTube channel. Just open the channel to watch; the repository holds the rules and the engine that assembles the films.</p>
+  <p><strong>aventurasinemavideo</strong> is the project that produces the <strong>Adventure Memories</strong> series. It takes real stories from the ARCKHÉ AI Aventura archive (aventura.arckhe, from 2001 to 2012), along with accounts and photos sent by the adventurers themselves, and turns each one into a one-to-three-minute narrated film. The films are for people who lived those stories and anyone who loves adventure: they are free to watch on the <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras ARCKHÉ AI</a> YouTube channel. Just open the channel to watch; the repository holds the rules and the engine that assembles the films.</p>
 </div></section>
 
 <section id="oque"><div class="wrap">
   <span class="chip">About</span>
   <h2>A 20-year archive, told again</h2>
-  <p class="sub">From 2001 to 2012, INEMA Aventura collected stories and photo albums from motorcyclists, jeepers, climbers, and travelers. This series brings those stories out of the archive and tells them again in video.</p>
+  <p class="sub">From 2001 to 2012, ARCKHÉ AI Aventura collected stories and photo albums from motorcyclists, jeepers, climbers, and travelers. This series brings those stories out of the archive and tells them again in video.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Story, restored photos, narration, 2.5D motion, YouTube, and 6 videos per day" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>📖 Only what happened</h3><p>The script comes from the original account and the album photos. Nothing is made up beyond what the text and images show.</p></div>
     <div class="card"><h3>📷 Old photos renewed</h3><p>Digital camera photos from the 2000s are restored and brought to life with depth, stacks, strips, and mosaics.</p></div>
-    <div class="card"><h3>🎙️ Nei's voice</h3><p>Narration uses the voice of Nei Maldaner, INEMA's creator, and each story gets a soundtrack and title cards.</p></div>
+    <div class="card"><h3>🎙️ Nei's voice</h3><p>Narration uses the voice of Nei Maldaner, ARCKHÉ AI's creator, and each story gets a soundtrack and title cards.</p></div>
   </div>
 </div></section>
 
@@ -187,7 +186,7 @@
   <h2>6 videos a day, until the archive runs out</h2>
   <p class="sub">The goal is to turn every story in the archive with an account and images into a video. To do that, the series follows a steady pace.</p>
   <div class="grid g4">
-    <div class="card"><div class="num">6</div><h3>Videos per day</h3><p>Six episodes published each day on the Aventuras INEMA channel.</p></div>
+    <div class="card"><div class="num">6</div><h3>Videos per day</h3><p>Six episodes published each day on the Aventuras ARCKHÉ AI channel.</p></div>
     <div class="card"><div class="num">2</div><h3>From subscribers</h3><p>Two videos a day from stories by archive subscribers. The count is by story, not person.</p></div>
     <div class="card"><div class="num">4</div><h3>By other authors</h3><p>Four videos across different subjects (motorcycles, trails, climbing, jeeps, horseback riding, travel), at most one per person.</p></div>
     <div class="card"><div class="num">✉️</div><h3>Notify the author</h3><p>Whoever sent the story gets the video link, download link, and channel link by email.</p></div>
@@ -197,7 +196,7 @@
 <section id="episodios"><div class="wrap">
   <span class="chip">Published episodes</span>
   <h2>The first 6 episodes</h2>
-  <p class="sub">All on the <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras INEMA</a> channel. Click an image to watch.</p>
+  <p class="sub">All on the <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras ARCKHÉ AI</a> channel. Click an image to watch.</p>
   <div class="ex">
     <figure><a href="https://www.youtube.com/watch?v=sZ6PUmt_jp0" target="_blank" rel="noopener"><img src="../assets/ep1-telmo.jpg" alt="Episode 1: Telmo Machado da Silva" loading="lazy"></a><figcaption><strong>#1 · Telmo Machado da Silva</strong> — 6,700 km by motorcycle across South America (2004). <a href="https://www.youtube.com/watch?v=sZ6PUmt_jp0" target="_blank" rel="noopener">Watch ▸</a></figcaption></figure>
     <figure><a href="https://www.youtube.com/watch?v=V9MKId8SaIc" target="_blank" rel="noopener"><img src="../assets/ep2-lameiros.jpg" alt="Episode 2: Lameiros do Sul" loading="lazy"></a><figcaption><strong>#2 · Lameiros do Sul</strong> — 11 jeeps to Bonito and the Pantanal (2006). <a href="https://www.youtube.com/watch?v=V9MKId8SaIc" target="_blank" rel="noopener">Watch ▸</a></figcaption></figure>
@@ -253,7 +252,7 @@
 
   <div class="step"><div class="b">6</div><div>
     <h3>Publish and notify</h3>
-    <p>The video is uploaded to the Aventuras INEMA channel with <a href="https://github.com/inematds/yt-pubx" target="_blank" rel="noopener">yt-pubx</a>, first as a dry run to check the text. Then the full description is added, the author gets an email, and the episode is logged in <code>EPISODIOS.md</code> [Portuguese].</p>
+    <p>The video is uploaded to the Aventuras ARCKHÉ AI channel with <a href="https://github.com/linnoff88-dev/yt-pubx" target="_blank" rel="noopener">yt-pubx</a>, first as a dry run to check the text. Then the full description is added, the author gets an email, and the episode is logged in <code>EPISODIOS.md</code> [Portuguese].</p>
 <pre><span class="k">yt-pubx publicar</span> &lt;video.mp4&gt; --canal aventuras --dry-run
 <span class="k">yt-pubx publicar</span> &lt;video.mp4&gt; --canal aventuras --plano &lt;pasta&gt;/plano.json --sem-thumb
 <span class="k">python3</span> montar_descricoes.py &lt;ep&gt;   <span class="c"># full description</span>
@@ -265,19 +264,19 @@
   <span class="chip">Status and next steps</span>
   <h2>Where the series stands</h2>
   <p class="sub">What is done and what still limits the pace.</p>
-  <div class="phase"><div class="tag">Done</div><div class="d"><strong>6 episodes live</strong><span>The first six films were published on the Aventuras INEMA channel on October 9 and 10, 2026.</span></div></div>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>6 episodes live</strong><span>The first six films were published on the Aventuras ARCKHÉ AI channel on October 9 and 10, 2026.</span></div></div>
   <div class="phase"><div class="tag">Now</div><div class="d"><strong>6 per day</strong><span>Publishing queue with an automatic retry when YouTube reaches its daily upload limit.</span></div></div>
   <div class="phase"><div class="tag">Limits</div><div class="d"><strong>New channel and YouTube quota</strong><span>Until the channel is verified, videos go up without custom thumbnails and with a low daily upload cap; the YouTube API daily quota also limits how many videos can be uploaded each day.</span></div></div>
-  <div class="phase"><div class="tag">Goal</div><div class="d"><strong>The entire archive on video</strong><span>Every INEMA Aventura story with an account and images becomes an episode in the series.</span></div></div>
+  <div class="phase"><div class="tag">Goal</div><div class="d"><strong>The entire archive on video</strong><span>Every ARCKHÉ AI Aventura story with an account and images becomes an episode in the series.</span></div></div>
 </div></section>
 
 <footer>
   <div class="wrap">
     <div class="pill">Python</div><div class="pill">ffmpeg</div><div class="pill">YouTube</div>
-    <p style="margin-top:18px">Adventure Memories · INEMA Aventura archive 2001–2012 ·
-      <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras INEMA channel</a> ·
-      <a href="https://github.com/inematds/aventurasinemavideo">inematds/aventurasinemavideo</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+    <p style="margin-top:18px">Adventure Memories · ARCKHÉ AI Aventura archive 2001–2012 ·
+      <a href="https://www.youtube.com/@aventurasinema" target="_blank" rel="noopener">Aventuras ARCKHÉ AI channel</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-aventurasinemavideo">linnoff88-dev/aventurasinemavideo</a> ·
+      <a href="https://arckhe">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

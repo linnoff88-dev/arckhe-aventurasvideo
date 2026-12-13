@@ -1,16 +1,16 @@
 # aventurasinemavideo
 
-[![Memorias de Aventura](guia/assets/banner-es.jpg)](https://inematds.github.io/aventurasinemavideo/guia/es/)
+[![Memorias de Aventura](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-**aventurasinemavideo** es el proyecto que produce la serie **Memorias de Aventura** ("Memórias de Aventura"). Toma artículos reales del archivo de INEMA Aventura (aventura.inema.club, de 2001 a 2012), con el relato y las fotos que enviaron los propios aventureros, y convierte cada uno en una película narrada de uno a tres minutos. Sirve para quienes vivieron esas historias y para quien ama la aventura: las películas se publican gratis en el canal [Aventuras INEMA](https://www.youtube.com/@aventurasinema) de YouTube. Para verlas, basta abrir el canal; el repositorio guarda las reglas y el motor que arma las películas.
+**aventurasinemavideo** es el proyecto que produce la serie **Memorias de Aventura** ("Memórias de Aventura"). Toma artículos reales del archivo de ARCKHÉ AI Aventura (aventura.arckhe, de 2001 a 2012), con el relato y las fotos que enviaron los propios aventureros, y convierte cada uno en una película narrada de uno a tres minutos. Sirve para quienes vivieron esas historias y para quien ama la aventura: las películas se publican gratis en el canal [Aventuras ARCKHÉ AI](https://www.youtube.com/@aventurasinema) de YouTube. Para verlas, basta abrir el canal; el repositorio guarda las reglas y el motor que arma las películas.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/aventurasinemavideo/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-aventurasinemavideo/guia/es/**
 
 ## Cómo funciona
 
@@ -36,7 +36,7 @@ El autor de la historia recibe el video por correo electrónico.
 | `montar_descricoes.py` | descripción completa en YouTube (narración, registro, enlace del artículo) |
 | `enviar_email.py` | aviso por correo al autor (Resend) |
 
-La publicación en YouTube usa [yt-pubx](https://github.com/inematds/yt-pubx) (`--canal aventuras`).
+La publicación en YouTube usa [yt-pubx](https://github.com/linnoff88-dev/yt-pubx) (`--canal aventuras`).
 
 ## Datos personales
 

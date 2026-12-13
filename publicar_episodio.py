@@ -99,12 +99,12 @@ def descricao(ep, plano_txt, outros):
     tags = [p for p in plano_txt.split('\n\n') if p.startswith('#')]
     m = ep['idmat']
     partes = [abertura, 'A HISTÓRIA', narracao(ep['pasta']), 'SOBRE O REGISTRO', '\n'.join(ep.get('registro', [])),
-              f'Matéria original com as fotos (para assinantes): aventura.inema.club/mat/idmat{m:06d}.htm',
-              f'https://aventura.inema.club/mat/idmat{m:06d}.htm',
-              'Você esteve nessa aventura ou tem a sua própria história guardada no INEMA? Conte nos comentários.',
+              f'Matéria original com as fotos (para assinantes): aventura.arckhe/mat/idmat{m:06d}.htm',
+              f'https://aventura.arckhe/mat/idmat{m:06d}.htm',
+              'Você esteve nessa aventura ou tem a sua própria história guardada no ARCKHÉ AI? Conte nos comentários.',
               'OUTROS EPISÓDIOS DE MEMÓRIAS DE AVENTURA',
               '\n'.join(f"#{o['n']} {o['titulo_curto']}: {o['yt']}" for o in outros[-8:]),
-              f'Canal Aventuras INEMA: {CANAL}', 'Acervo INEMA Aventura: https://aventura.inema.club'] + tags[-1:]
+              f'Canal Aventuras ARCKHÉ AI: {CANAL}', 'Acervo ARCKHÉ AI Aventura: https://aventura.arckhe'] + tags[-1:]
     d = '\n\n'.join(x for x in partes if x).replace('<', '').replace('>', '')
     while len(d) > 4900:  # corta episódios antigos da lista, depois a narração
         partes[9] = '\n'.join(partes[9].split('\n')[1:])
@@ -125,7 +125,7 @@ def email(pessoa, ep, yt_url, b2):
     assert '{' not in txt, txt
     body = ''.join('<p>' + re.sub(r'(https?://\S+)', r'<a href="\1">\1</a>', html.escape(p).replace('\n', '<br>')) + '</p>'
                    for p in txt.strip().split('\n\n'))
-    data = {'from': 'Nei · INEMA Aventura <acesso@inema.club>', 'to': [pessoa['email']], 'reply_to': 'contato@inema.club',
+    data = {'from': 'Nei · ARCKHÉ AI Aventura <acesso@arckhe>', 'to': [pessoa['email']], 'reply_to': 'contato@arckhe',
             'subject': f"Sua aventura virou vídeo: {ep['titulo_curto']}", 'text': txt,
             'html': f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">{body}</div>'}
     req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(data).encode(),
@@ -137,13 +137,13 @@ def email(pessoa, ep, yt_url, b2):
 def telegram(msg):
     tok = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/yt-pub-livesx-master/config/.env'))
                if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # inemaytbot (Nei, 11/10/2026), nunca o bot v3
-    chat = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasinemavideo/telegram_chat')).read().strip()
+    chat = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/arckhe-aventurasinemavideo/telegram_chat')).read().strip()
     urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage',
                            data=urllib.parse.urlencode({'chat_id': chat, 'text': msg}).encode(), timeout=60)
 
 
 def registrar_md(ep):
-    linha = (f"| {ep['n']} | {ep['data']} | {ep['titulo_curto']} | [idmat{ep['idmat']:06d}](https://aventura.inema.club/mat/idmat{ep['idmat']:06d}.htm)"
+    linha = (f"| {ep['n']} | {ep['data']} | {ep['titulo_curto']} | [idmat{ep['idmat']:06d}](https://aventura.arckhe/mat/idmat{ep['idmat']:06d}.htm)"
              f" | {ep['album']} | {ep['yt']} | `memorias/{ep['slug']}/` | `output/memorias-aventura-{ep['slug']}` |\n")
     s = open(f'{D}/EPISODIOS.md').read()
     marca = f"`output/memorias-aventura-{ep['slug']}`"
@@ -200,7 +200,7 @@ def publicar(pasta, sem_email=False, so_aviso=False):
     if not s.get('yt'):
       try:
         if not s.get('plano'):
-            ctx = (f"Memórias de Aventura #{ep['n']} (série do acervo INEMA Aventura, canal Aventuras INEMA). "
+            ctx = (f"Memórias de Aventura #{ep['n']} (série do acervo ARCKHÉ AI Aventura, canal Aventuras ARCKHÉ AI). "
                    f"Matéria: {ep['assunto']}. Filme narrado com as fotos reais. Narração:\n" + narracao(pasta)[:3000])
             out = yt('publicar', ep['video'], '--canal', 'aventuras', '--sem-thumb', '--contexto', ctx, '--dry-run')
             m = re.search(r'PLANO: (\S+plano\.json)', out)
@@ -239,7 +239,7 @@ def publicar(pasta, sem_email=False, so_aviso=False):
     if c:
         marcar_feito(ep['idmat'])
     if not s.get('avisado'):
-        telegram(f"Memórias de Aventura #{ep['n']} publicado no Aventuras INEMA: {s['yt']}")
+        telegram(f"Memórias de Aventura #{ep['n']} publicado no Aventuras ARCKHÉ AI: {s['yt']}")
         s['avisado'] = True
         jsave(f'{P}/estado_pub.json', est)
     print(ep['slug'], s['yt'], 'e-mails:', len(s.get('emails', {})))

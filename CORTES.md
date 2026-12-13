@@ -1,6 +1,6 @@
 # Motor de cortes (shorts) — `cortes.py`
 
-Faz 3 shorts verticais (9:16) de ~15 s de cada episódio publicado no canal Aventuras e põe na fila de imports do **yt-pub-lives26** (canal Aventuras INEMA), que publica **2 por dia, às 11:30 e às 17:30**. Pedido do Nei, 21/10/2026.
+Faz 3 shorts verticais (9:16) de ~15 s de cada episódio publicado no canal Aventuras e põe na fila de imports do **yt-pub-lives26** (canal Aventuras ARCKHÉ AI), que publica **2 por dia, às 11:30 e às 17:30**. Pedido do Nei, 21/10/2026.
 
 **Não usa IA nem gasta token.** Só ffmpeg + Python:
 - **Trechos:** um em cada terço do vídeo (pula os primeiros 8% e os últimos 12%), começando e terminando numa pausa da narração (`silencedetect` no `narracao.wav`). Duração entre 12 e 18 s. O sorteio usa o slug como semente, então refazer dá os mesmos trechos.

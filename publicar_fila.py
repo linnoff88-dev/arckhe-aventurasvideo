@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fila de publicação das Memórias de Aventura (autorizado pelo Nei em 10/10/2026).
-Para cada episódio de fila.json: publica no canal do item (padrão aventuras = INEMA Aventura, desde 10/10/2026; antes lives10) → aviso no inemaytbot.
+Para cada episódio de fila.json: publica no canal do item (padrão aventuras = ARCKHÉ AI Aventura, desde 10/10/2026; antes lives10) → aviso no inemaytbot.
 O e-mail ao assinante NÃO espera o YouTube (pedido do Nei 10/10): sai na hora com o link de download, por enviar_email.py. O lives10 (canal não verificado) tem teto diário de upload: com uploadLimitExceeded,
 espera 1 h e tenta de novo, no máximo 36 vezes. Estado em estado.json (não repete publicação nem e-mail).
 Uso: publicar_fila.py [--uma]   (--uma = uma rodada só, sem esperar)"""
@@ -35,7 +35,7 @@ def url_publicada(video, canal):
 def telegram(msg):
     tok = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/yt-pub-livesx-master/config/.env'))
                if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # inemaytbot
-    data = urllib.parse.urlencode({'chat_id': os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasinemavideo/telegram_chat')).read().strip(), 'text': msg}).encode()
+    data = urllib.parse.urlencode({'chat_id': os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/arckhe-aventurasinemavideo/telegram_chat')).read().strip(), 'text': msg}).encode()
     urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage', data=data, timeout=60)
 
 
@@ -47,12 +47,12 @@ def email(item, yt):
     assert '{' not in txt
     body = ''.join(f'<p>{re.sub(r"(https?://\S+)", r"<a href=\"\1\">\1</a>", html.escape(p).replace(chr(10), "<br>"))}</p>'
                    for p in txt.strip().split('\n\n'))
-    data = {'from': 'Nei · INEMA Aventura <acesso@inema.club>', 'to': [to], 'reply_to': 'contato@inema.club',
+    data = {'from': 'Nei · ARCKHÉ AI Aventura <acesso@arckhe>', 'to': [to], 'reply_to': 'contato@arckhe',
             'subject': item['assunto'], 'text': txt,
             'html': f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">{body}</div>'}
     req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(data).encode(),
                                  headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json',
-                                          'User-Agent': 'inema-memorias/1.0'})
+                                          'User-Agent': 'arckhe-memorias/1.0'})
     return json.loads(urllib.request.urlopen(req, timeout=60).read()).get('id')
 
 

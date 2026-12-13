@@ -1,6 +1,6 @@
 # Opus × Sonnet × Haiku produzindo episódios — 13/10/2026
 
-Série **Memórias de Aventura** (canal Aventuras INEMA): relato de um leitor + fotos do acervo INEMA viram um documentário curto de 2 a 3,5 min, sem ninguém no meio. Um laço (`produz_loop.sh`) escolhe a matéria, chama `claude -p` (assinatura) com o `PRODUZIR.md` e só põe na fila o que passa no portão (`verifica_ep.py`: duração, áudio, 1920×1080, roteiro).
+Série **Memórias de Aventura** (canal Aventuras ARCKHÉ AI): relato de um leitor + fotos do acervo ARCKHÉ AI viram um documentário curto de 2 a 3,5 min, sem ninguém no meio. Um laço (`produz_loop.sh`) escolhe a matéria, chama `claude -p` (assinatura) com o `PRODUZIR.md` e só põe na fila o que passa no portão (`verifica_ep.py`: duração, áudio, 1920×1080, roteiro).
 
 O agente faz tudo sozinho: lê o relato, separa e classifica as fotos, remasteriza (Codex), escreve o roteiro, narra (voz `nei`, local), monta o filme (motor Python) e confere quadros.
 
